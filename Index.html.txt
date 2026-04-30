@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Swipe</title>
+<style>
+body{font-family:sans-serif;text-align:center;background:#fff0f5;padding:20px;}
+img{width:100%;border-radius:15px;}
+button{padding:15px;margin:10px;border:none;border-radius:20px;font-size:18px;}
+.y{background:#d46a8c;color:white;}
+.n{background:#eee;}
+</style>
+</head>
+<body>
+
+<h2>Wedding Flower Swipe 💐</h2>
+
+<img id="img">
+<h3 id="title"></h3>
+
+<button class="n" onclick="swipe(false)">No</button>
+<button class="y" onclick="swipe(true)">Yes</button>
+
+<div id="result"></div>
+
+<script>
+const data=[
+{t:"Romantic Roses",i:"https://picsum.photos/400/300?1",s:"Romantic"},
+{t:"Wildflowers",i:"https://picsum.photos/400/300?2",s:"Boho"},
+{t:"Orchid Arch",i:"https://picsum.photos/400/300?3",s:"Luxury"},
+{t:"Greenery Table",i:"https://picsum.photos/400/300?4",s:"Natural"}
+];
+
+let i=0,likes=[];
+
+function show(){
+img.src=data[i].i;
+title.innerText=data[i].t;
+}
+
+function swipe(y){
+if(y)likes.push(data[i]);
+i++;
+if(i<data.length)show(); else done();
+}
+
+function done(){
+document.body.innerHTML="<h2>Your vibe 💍</h2><p>"+likes.map(l=>l.t).join(", ")+"</p>";
+}
+
+show();
+</script>
+
+</body>
+</html>
