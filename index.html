@@ -2,21 +2,21 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wedding Swipe</title>
+<title>Wedding Flower Swipe</title>
 <style>
 body{font-family:sans-serif;text-align:center;background:#fff0f5;padding:20px;}
-img{width:100%;border-radius:15px;}
-button{padding:15px;margin:10px;border:none;border-radius:20px;font-size:18px;}
+img{width:100%;max-width:400px;height:300px;object-fit:cover;border-radius:15px;margin-top:20px;}
+button{padding:15px 25px;margin:10px;border:none;border-radius:20px;font-size:22px;}
 .y{background:#d46a8c;color:white;}
 .n{background:#eee;}
 </style>
 </head>
 <body>
 
-<h2>Wedding Flower Swipe 💐</h2>
+<h1>Wedding Flower Swipe 💐</h1>
 
-<img id="img">
-<h3 id="title"></h3>
+<img id="img" src="">
+<h2 id="title"></h2>
 
 <button class="n" onclick="swipe(false)">No</button>
 <button class="y" onclick="swipe(true)">Yes</button>
@@ -29,23 +29,38 @@ const data=[
 {t:"Wildflower Arrangement",i:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800",s:"Boho"},
 {t:"Luxury Wedding Ceremony",i:"https://images.unsplash.com/photo-1519741497674-611481863552?w=800",s:"Luxury"},
 {t:"Greenery Wedding Table",i:"https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800",s:"Natural"}
+];
 
-
-let i=0,likes=[];
+let i=0;
+let likes=[];
 
 function show(){
-img.src=data[i].i;
-title.innerText=data[i].t;
+document.getElementById("img").src=data[i].i;
+document.getElementById("title").innerText=data[i].t;
 }
 
-function swipe(y){
-if(y)likes.push(data[i]);
+function swipe(yes){
+if(yes){likes.push(data[i]);}
 i++;
-if(i<data.length)show(); else done();
+if(i<data.length){show();}
+else{done();}
 }
 
 function done(){
-document.body.innerHTML="<h2>Your vibe 💍</h2><p>"+likes.map(l=>l.t).join(", ")+"</p>";
+document.getElementById("img").style.display="none";
+document.getElementById("title").style.display="none";
+document.querySelector(".n").style.display="none";
+document.querySelector(".y").style.display="none";
+
+if(likes.length===0){
+document.getElementById("result").innerHTML="<h2>No favourites yet</h2>";
+return;
+}
+
+document.getElementById("result").innerHTML=
+"<h2>Your Wedding Flower Style 💍</h2><p>You liked:</p><ul>"+
+likes.map(x=>"<li>"+x.t+" — "+x.s+"</li>").join("")+
+"</ul>";
 }
 
 show();
